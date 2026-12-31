@@ -1,0 +1,303 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Stochastic convolutions and finite variation]{Stochastic convolutions and finite variation of the integrator}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\subjclass[2020]{60G17, 60G48, 60H05}
+\keywords{Stochastic convolution, finite variation, semimartingale, sample boundedness,
+Rademacher series, quadratic variation}
+\begin{document}
+\begin{abstract}
+A real semimartingale has finite variation almost surely if and only if
+each continuous deterministic kernel vanishing at zero gives a convolution
+that is almost surely bounded at rational times. This answers a question
+of Kwapie\'n, Marcus and Rosi\'nski. We randomize one step kernel and
+observe its translates at finitely many times. Conditionally on the original
+probability space the limiting observations are independent, with Gaussian
+parts from continuous quadratic variation and Rademacher series from jumps.
+\end{abstract}
+\maketitle
+
+\section{The characterization}
+Let $Z$ be a real c\`adl\`ag semimartingale on $[0,1]$ and let
+$\mathcal C=\{f\in C[0,1]:f(0)=0\}$ with the uniform norm.
+At each fixed $t$ define the stochastic integral
+\[
+ C_f(t)=\int_{(0,t]} f(t-s)\dd Z_s .
+\]
+Kwapie\'n, Marcus and Rosi\'nski \cite[Theorem 3.1]{KMR} found continuous
+kernels with unbounded convolutions for symmetric L\'evy processes of
+infinite variation. They ask on page 554 whether continuity for all
+kernels forces a general semimartingale to have finite variation.
+
+\begin{theorem}\label{thm:main}
+The following assertions are equivalent, with $D=\mathbb Q\cap[0,1]$.
+\begin{enumerate}[label=(\roman*)]
+\item For every $f\in\mathcal C$, $C_f$ admits a continuous modification.
+\item For every $f\in\mathcal C$, $\sup_{t\in D}|C_f(t)|<\infty$ almost surely.
+\item Almost every path of $Z$ has finite variation.
+\end{enumerate}
+\end{theorem}
+
+The null set in (ii) may depend on the kernel. The proof first obtains
+a uniform probability bound. Independent signs in the kernel then
+produce independent trials in a limit experiment, even when
+the increments of $Z$ are dependent. We keep the number of observations
+fixed while refining the mesh.
+
+\section{A uniform probability bound}
+\begin{lemma}\label{lem:baire}
+Assume (ii). For each $\eps>0$ there is $M<\infty$ such that for every
+finite $F\subset D$ and deterministic step function $f$ of norm
+at most one with $f(0)=0$,
+\begin{equation}\label{eq:uniform}
+ \Pp\left(\max_{t\in F}|C_f(t)|>M\right)\le\eps .
+\end{equation}
+Values at the breakpoints can be assigned separately, subject
+to these restrictions.
+\end{lemma}
+
+\begin{proof}
+Uniformly bounded pointwise convergence of deterministic Borel kernels
+implies convergence in probability of the integrals at each fixed time,
+by dominated convergence for semimartingale integrals
+\cite[Chapter IV, Theorem 32]{P}. The integrands are deterministic
+predictable functions. For $m\in\mathbb N$ set
+\[
+ E_m=\left\{f\in\mathcal C:
+  \Pp\left(\sup_{t\in D}|C_f(t)|>m\right)\le\eps/2\right\}.
+\]
+Each $E_m$ is closed. For finite sets of times use convergence
+in probability of the vector and the open-set inequality, then exhaust
+$D$ by finite sets. The union of the $E_m$ is $\mathcal C$, so Baire's
+theorem gives a ball $B(f_0,r)\subset E_m$. For $\|f\|_\infty\le1$,
+$f\in\mathcal C$, subtract the convolutions with kernels
+$f_0+(r/2)f$ and $f_0$. This gives \eqref{eq:uniform} with $M=4m/r$.
+Approximate each step kernel pointwise by continuous polygonal kernels of
+norm at most one, preserving its specified values at the finitely many
+breakpoints and shrinking the transition intervals. The same open-set
+inequality proves the result.
+\end{proof}
+
+\section{A random step kernel}
+Write $M^c$ for the continuous local martingale part of $Z$, starting
+at zero, and $Q=[M^c]$. Call distinct deterministic times
+$t_1,\ldots,t_N\in(0,1)$ admissible if almost surely none is a jump
+time and
+\begin{equation}\label{eq:avoid}
+ t_j-t_l\ne s-s'
+ \quad\text{for every }j\ne l\text{ and all jump times }s,s'\in(0,1]
+ \text{ of }Z .
+\end{equation}
+Every open subinterval contains an infinite sequence whose finite initial
+segments are admissible. Indeed the jump times can be measurably enumerated
+by size bands and chronologically within each band. Almost surely they form
+a countable set, as do their differences. Fubini's theorem gives Lebesgue-null
+sets of times and differences to avoid, and we can select times successively.
+
+On a product extension take independent fair signs $r_k$ independent of
+the original space. For $n\ge1$ put $m_j=\lfloor nt_j\rfloor$
+and let $f_n=0$ on $[0,1/n)$ and at $1$, with $f_n=r_k$ on
+$[k/n,(k+1)/n)$, $1\le k<n$. For a semimartingale $Y$, write
+$\delta_i^nY=Y_{i/n}-Y_{(i-1)/n}$ and set
+\begin{equation}\label{eq:random}
+ U_{n,j}(Y)=\int_{(0,m_j/n]}f_n(m_j/n-s)\dd Y_s
+  =\sum_{i=1}^{m_j-1}r_{m_j-i}\delta_i^nY .
+\end{equation}
+The reversed half-open intervals give precisely the indicated increments.
+The last increment has coefficient zero. Probabilities involving the extra
+randomness use the product measure.
+
+\begin{lemma}\label{lem:limit}
+For admissible times, $U_n(Z)$ converges in distribution to the vector
+whose entries, conditionally on the original space, are independent and
+given by
+\begin{equation}\label{eq:limit}
+ U_j=\sqrt{Q_{t_j}}\,G_j+\sum_{0<s<t_j}\Delta Z_s\,e_{s,j}.
+\end{equation}
+The $G_j$ are standard normal and the $e_{s,j}$ are fair signs
+indexed by the enumerated jumps and the observation number. All the
+auxiliary variables are independent of each other and of the original space.
+\end{lemma}
+\begin{proof}
+The series in \eqref{eq:limit} converge conditionally in $L^2$ and almost
+surely since $\sum_{s\le1}(\Delta Z_s)^2<\infty$ almost surely.
+We prove convergence of characteristic functions.
+
+\emph{The continuous part.}
+Put $c_i=\delta_i^n M^c$ and assign $c_i=0$ outside $1\le i\le n$.
+The row of coefficients of the signs in \eqref{eq:random} for $M^c$
+is $(c_{m_j-k})_{1\le k<n}$. Its squared norm tends in probability
+to $Q_{t_j}$ by convergence of realized quadratic variation and
+continuity. If $t_l>t_j$, then for large $n$, $d_n=m_l-m_j\ge1$,
+and the scalar product of the two rows is
+\begin{equation}\label{eq:orth}
+ \sum_{i=1}^{m_j-1} c_i c_{i+d_n}\ \longrightarrow\ 0
+ \qquad\text{in probability}.
+\end{equation}
+This is an integral against $M^c$ with predictable coefficient
+$c_i$ on $((i+d_n-1)/n,(i+d_n)/n]$ and zero elsewhere.
+Its quadratic variation is bounded by $\max_i|c_i|^2 Q_1$, tending
+to zero almost surely by uniform continuity. Stopping the integral
+at any fixed positive quadratic variation level and using the $L^2$
+isometry yields \eqref{eq:orth} as the level decreases to zero.
+
+\emph{Keeping finitely many jumps.}
+Fix $\eta>0$ and let
+\[
+ J_t^\eta=\sum_{0<s\le t}\Delta Z_s\ind_{\{|\Delta Z_s|>\eta\}},
+ \qquad Z^\eta=M^c+J^\eta .
+\]
+For almost every path and all sufficiently large $n$, each jump $s$
+retained in row $j$ has $s<t_j$ and occupies the column
+$k=m_j-\lceil ns\rceil$. Conversely each retained jump before $t_j$
+appears in that row. These finitely many row-jump pairs occupy distinct
+columns, since $k/n\to t_j-s$ and these limits are distinct by
+\eqref{eq:avoid} and distinctness of the jump times within a row.
+Removing the occupied columns from the continuous coefficient array
+changes each scalar product by at most the random number of removed
+columns times $\max_i|c_i|^2$, tending to zero almost surely.
+
+Fix $\lambda\in\R^N$. Conditional on the original space, the characteristic
+function of $\lambda\cdot U_n(Z^\eta)$ is a product of cosines.
+The occupied columns contribute in the limit
+\[
+ \prod_{j=1}^N\prod_{\substack{0<s<t_j\\|\Delta Z_s|>\eta}}
+  \cos(\lambda_j\Delta Z_s),
+\]
+since every continuous coefficient in such a column tends to zero.
+On the remaining columns set $v_k=\sum_j\lambda_j c_{m_j-k}$.
+Then $\max_k|v_k|\to0$ almost surely and
+$\sum_k v_k^2\to\sum_j\lambda_j^2 Q_{t_j}$ in probability by
+\eqref{eq:orth}. Using $\log\cos v=-v^2/2+O(v^4)$ near zero and
+$\sum v_k^4\le\max |v_k|^2\sum v_k^2$ gives the remaining factor
+$\exp(-\sum_j\lambda_j^2Q_{t_j}/2)$ in probability.
+Boundedness allows passage to expectations.
+
+\emph{Discarded increments.}
+For $R^\eta=Z-Z^\eta$ the continuous quadratic variation vanishes and
+\[
+ [R^\eta]_1=\sum_{0<s\le1}(\Delta Z_s)^2
+               \ind_{\{|\Delta Z_s|\le\eta\}}\longrightarrow0
+               \quad\text{almost surely as }\eta\downarrow0 ,
+\]
+where quadratic variation counts increments after time zero.
+By conditional Cauchy--Schwarz over the signs, the difference between the
+conditional characteristic functions for $Z$ and $Z^\eta$ is at most
+\[
+ \min\left\{2,\ \|\lambda\|_1
+   \left(\sum_{i=1}^n|\delta_i^nR^\eta|^2\right)^{1/2}\right\}.
+\]
+For fixed $\eta$ the sum tends in probability to $[R^\eta]_1$,
+by the quadratic variation theorem for semimartingales.
+The iterated limit of the expectation of this bound, first in $n$ and
+then as $\eta\downarrow0$, is zero. In \eqref{eq:limit} the omitted
+series tends to zero in conditional $L^2$. Taking expectations again
+and using the continuity theorem for characteristic functions proves
+the lemma.
+\end{proof}
+
+\section{Independent trials after a fixed time}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose (ii) holds. By averaging \eqref{eq:uniform} over the finitely
+many possible kernels $f_n$, then using Lemma~\ref{lem:limit} and the
+open-set inequality, we obtain
+\begin{equation}\label{eq:contr}
+ \Pp\left(\max_{1\le j\le N} U_j>M\right)\le\eps
+\end{equation}
+for every admissible list. Here $M$ depends only on $\eps$ and $Z$.
+
+If (iii) fails, then
+\[
+ \delta=\Pp\left(Q_1>0\ \text{or}\ \sum_{0<s\le1}|\Delta Z_s|=\infty\right)>0.
+\]
+Otherwise subtract the absolutely summable jump process from $Z$.
+The remainder is a continuous semimartingale with zero quadratic variation,
+hence has finite variation. Take $\eps<\delta/4$ and fix $M$ as above.
+There exists $0<t_0<1$ such that the event
+\[
+ A=\left\{Q_{t_0}>0\ \text{or}\ \sum_{0<s<t_0}|\Delta Z_s|>M\right\}
+\]
+has probability at least $\delta/2$. This follows by increasing $t_0$
+to one, since $Q$ is continuous and the jump at one is finite.
+
+Given the original space let $p$ be the conditional probability that an
+independent draw of \eqref{eq:limit} at time $t_0$ exceeds $M$.
+On $A$ this probability is positive. A positive Gaussian variance suffices.
+Otherwise some finite subset of jumps has total absolute size larger
+than $M$. The corresponding signs can all align with positive probability
+and the independent symmetric remainder is nonnegative with probability
+at least one half.
+
+Choose infinitely many admissible times in $(t_0,1)$. Each conditional
+law at such a time is the law at $t_0$ convolved with an independent
+symmetric law, by splitting the Gaussian variance and the jumps.
+Thus each conditional exceedance probability is at least $p/2$.
+Conditional independence implies
+\[
+ \Pp\left(\max_{j\le N}U_j>M\right)
+ \ge \E\left[\ind_A\big(1-(1-p/2)^N\big)\right]
+ \longrightarrow \Pp(A)>\eps,
+\]
+contradicting \eqref{eq:contr}. This proves (iii).
+
+Under (iii) extend $f$ by zero to negative arguments. The pathwise
+Lebesgue--Stieltjes integral over $(0,1]$ of $f(t-s)$ against $\dd Z_s$
+is continuous in $t$ by uniform continuity and agrees at each fixed time
+with $C_f(t)$. This gives (i), which implies (ii) by countability.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{KMR} S.~Kwapie\'n, M.~B.~Marcus and J.~Rosi\'nski,
+\emph{Two results on continuity and boundedness of stochastic convolutions},
+Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{42} (2006), 553--566.
+\href{https://doi.org/10.1016/j.anihpb.2005.06.003}{doi:10.1016/j.anihpb.2005.06.003}.
+\bibitem{P} P.~E.~Protter, \emph{Stochastic Integration and Differential Equations},
+2nd ed., Springer, Berlin, 2004.
+\end{thebibliography}
+\end{document}
